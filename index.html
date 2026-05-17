@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Inscription Formulaire</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #0d0c0c;
+            margin: 0;
+            padding: 20px;
+        }
+
+        .contenaire {
+            max-width: 900px;
+            margin: auto;
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+        }
+
+        h1{
+            text-align: center;
+            color: #333;
+            margin-bottom: 30px;
+        }
+
+        fieldset{
+            border: 2px solid #610950;
+            border-radius: 8px;
+            padding: 20px;
+        }
+
+        legend{
+            font-weight: bold;
+            color: #007bff;
+            padding: 0 10px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+        }
+
+        input,
+        select,
+        textarea {
+            width: 100%;
+            padding: 10px;
+            margin-bottom: 15px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            font-size: 15px;
+        }
+
+        textarea {
+            resize: vertical;
+        }
+
+        .inline {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .inline label {
+            font-weight: normal;
+        }
+
+        .buttons{
+            text-align: center;
+            margin-top: 20px;
+        }
+
+        button{
+            padding: 12px 25px;
+            border: none;
+            border-radius: 5px;
+            font-size: 16px;
+            cursor: pointer;
+            margin: 10px;
+        }
+        
+        .submit-btn {
+            background-color: #007bff;
+            color: white;
+        }
+
+        .reset-btn {
+            background-color: #dc3545;
+            color: white;
+        }
+
+        button:hover {
+            opacity: 0.9;
+        }
+    </style>
+ </head> 
+
+ <body>
+
+    <div class="contenaire">
+        <h1>Formulaire d'Inscription a une formation</h1>
+        <form action="#" method="post">
+
+            <!-- Group 1-->
+             <fieldset>
+                <legend>Informations Personnelles</legend>
+
+                <div class="form-group">
+                <label for="civilite">Civilité *</label>
+                <select id="civilite" name="civilite" required>
+                    <option value="">Sélectionnez</option>
+                    <option value="M">Monsieur</option>
+                    <option value="Mme">Madame</option>
+                    <option value="Autre">Autre</option>
+                </select>
+                </div>
+
+                 <div class="form-group">
+                <label for="nom">Nom *</label>
+                <input type="text" 
+                       id="nom" 
+                       name="nom" 
+                       minlength="2"
+                       required>
+                </div>
+
+                <div class="form-group">
+                <label for="prenom">Prénom *</label>
+                <input type="text"
+                       id="prenom" 
+                       name="prenom" 
+                       minlength="2"
+                       required>
+                </div>
+
+                <div class="form-group">
+                <label for="datenaissance">Date de naissance*</label>
+                <input type="date"
+                       id="datenaissance"
+                       name="datenaissance"
+                       max="2008-01-01"
+                       required>
+                </div>
+             </fieldset>
+
+                <!-- Group 2-->
+                <fieldset>
+                <legend>Coordonnées</legend>
+
+                <div class="form-group">
+                <label for="email">Email *</label>
+                <input type="email" 
+                       id="email"
+                       name="email"
+                       required>
+                </div>
+
+                <div class="form-group">
+                <label for="telephone">Téléphone +509 *</label>
+                <input type="tel" 
+                       id="telephone" 
+                       name="telephone"
+                       pattern="^\+509[0-9]{8}$"
+                       placeholder="+509 55494625"
+                       required>
+                </div>
+
+                <div class="form-group">
+                    <label for="ville">Ville*</label>
+                    <input type="text"
+                           id="ville"
+                           name="ville"
+                           required>
+
+                    <div class="form-group">
+                        <label for="pays">Pays*</label>
+                        <select id="pays" name="pays" required>
+                            <option selected>Haïti</option>
+                            <option>France</option>
+                            <option>Canada</option>
+                            <option>USA</option>
+                            <option>Republique Dominicaine</option>
+                        </select>
+                    </div>
+             </fieldset>
+
+                <!-- Group 3-->
+                <fieldset>
+                <legend>Formation</legend>
+
+                <div class="form-group">
+                <label for="formation">Choisissez votre formation:</label>
+                <select id="formation" name="formation" required>
+                    <option value="">Sélectionnez</option>
+                    <option>HTML/CSS</option>
+                    <option>JavaScript</option>
+                    <option>React</option>
+                    <option>Pack complet</option>
+                </select>
+                </div>
+
+                    <div class="form-group">
+                        <label for="experience">Niveau actuel *</label>
+
+                        <div class="inline">
+                            <label><input type="radio" name="niveau"required>
+                                Debutant
+                            </label>
+                            <label><input type="radio" name="niveau"required>
+                                Intermédiaire
+                            </label>
+                            <label><input type="radio" name="niveau"required>
+                                Avancé
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="dateDebut">Date de début souhaitee:</label>
+                        <input type="date" 
+                               id="dateDebut" 
+                               name="dateDebut" 
+                               min="2026-05-14">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="motivation">Motivation:</label>
+                        <textarea id="motivation"
+                                  name="motivation"
+                                  rows="10" 
+                                  maxlength="500"
+                                  placeholder="Expliquez votre motivation..."></textarea>
+                    </div>
+                </fieldset>
+
+                <!-- Group 4 -->
+                <fieldset>
+                <legend>Options</legend>
+
+                <div class="form-group">
+                    <label>Modalités *:</label>
+
+                    <div class="inline">
+                        <label><input type="radio" name="modalites">
+                            En ligne
+                        </label>
+
+                        <label><input type="radio" name="modalites">
+                            En présentiel
+                        </label>
+
+                        <label><input type="radio" name="modalites">
+                            Hybride
+                        </label>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>Horaires preferes:</label>
+
+                  <div class="inline">
+                    <label>
+                        <input type="checkbox" name="horaires"> 
+                        Matin
+                    </label>
+
+                    <label>
+                         <input type="checkbox" name="horaires"> 
+                         Après-midi   
+                    </label>
+
+                    <label>
+                         <input type="checkbox" name="horaires"> 
+                         Soirée   
+                    </label>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label>
+                    <input type="checkbox" name="newsletter">
+                    Recevoir la newsletter
+                </label>
+              </div>
+          </fieldset>
+
+          <!-- Groupe 5-->
+           <fieldset>
+                <legend>Validation</legend>
+
+                    <div class="form-group">
+                        <label>
+                            <input type="checkbox" required>
+                            J'accepte les termes et conditions *
+                        </label>
+                    </div>
+
+                <div class="buttons">
+                    <button type="submit" class="submit-btn">
+                        Valider mon inscription
+                    </button>
+
+                    <button type="reset" class="reset-btn">
+                        Effacer
+                    </button>
+                </div>
+           </fieldset>
+
+       </form>
+
+ </div>
+
+</body>
+</html>
